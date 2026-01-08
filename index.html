@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6th Grade Fraction Word Problems</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 8px 14px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    input {
+      padding: 8px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .feedback {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    .manipulatives {
+      margin-top: 25px;
+      background: #eef3ff;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Fraction Word Problem Practice</h1>
+  <p id="question"></p>
+
+  <input type="number" id="answerInput" placeholder="Enter your answer" />
+  <button onclick="checkAnswer()">Check Answer</button>
+
+  <div class="feedback" id="feedback"></div>
+
+  <button onclick="nextQuestion()">Next Question</button>
+
+  <div class="manipulatives">
+    <h3>Use Manipulatives</h3>
+    <ul>
+      <li>Draw fraction bars or circles.</li>
+      <li>Use counters, paper strips, or grid paper.</li>
+      <li>Explain your thinking using words or pictures.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    { q: "At a family potluck, 3/4 of a tray of enchiladas was eaten. If the tray had 12 enchiladas, how many were eaten?", a: 9, e: "Divide 12 into 4 equal parts (3 each). Take 3 parts: 3 × 3 = 9." },
+    { q: "A soccer team practiced for 2/3 of an hour. How many minutes did they practice?", a: 40, e: "Divide 60 minutes into 3 equal parts (20 each). Take 2 parts." },
+    { q: "At a school bake sale, 5/8 of a pan of brownies was sold. If the pan had 16 brownies, how many were sold?", a: 10, e: "Divide 16 into 8 groups (2 each). Take 5 groups." },
+    { q: "During art class, Maria used 1/2 of her 24-inch ribbon. How many inches did she use?", a: 12, e: "Half of 24 is 12." },
+    { q: "At a community garden, 3/5 of 20 plots were planted. How many plots is that?", a: 12, e: "Divide 20 into 5 groups (4 each). Take 3 groups." },
+    { q: "A class read 4/6 of a 30-page book. How many pages were read?", a: 20, e: "Simplify 4/6 to 2/3. Two-thirds of 30 is 20." },
+    { q: "During dance rehearsal, students practiced 5/10 of 50 minutes. How many minutes?", a: 25, e: "5/10 simplifies to 1/2. Half of 50 is 25." },
+    { q: "At a food festival, 2/5 of 25 dumplings were shared. How many dumplings?", a: 10, e: "Divide 25 into 5 groups (5 each). Take 2 groups." },
+    { q: "A student completed 3/8 of a 40-question review. How many questions?", a: 15, e: "Divide 40 into 8 groups (5 each). Take 3 groups." },
+    { q: "At basketball practice, the team ran drills for 3/4 of 40 minutes. How long?", a: 30, e: "Divide 40 into 4 groups (10 each). Take 3 groups." },
+    { q: "A family recipe uses 2/3 of an 18-ounce bag of rice. How many ounces?", a: 12, e: "Divide 18 into 3 groups (6 each). Take 2 groups." },
+    { q: "At a library, 5/6 of a shelf with 36 books was filled. How many books?", a: 30, e: "Divide 36 into 6 groups (6 each). Take 5 groups." },
+    { q: "During a science experiment, students used 4/5 of 25 meters of string. How many meters?", a: 20, e: "Divide 25 into 5 groups (5 each). Take 4 groups." },
+    { q: "In music class, students practiced 6/8 of a 32-minute period. How many minutes?", a: 24, e: "Simplify 6/8 to 3/4. Three-fourths of 32 is 24." },
+    { q: "At a neighborhood clean-up, volunteers cleaned 7/10 of 50 blocks. How many blocks?", a: 35, e: "Divide 50 into 10 groups (5 each). Take 7 groups." }
+  ];
+
+  let index = 0;
+
+  function loadQuestion() {
+    document.getElementById("question").innerText = questions[index].q;
+    document.getElementById("answerInput").value = "";
+    document.getElementById("feedback").innerText = "";
+  }
+
+  function checkAnswer() {
+    const userAnswer = Number(document.getElementById("answerInput").value);
+    const feedback = document.getElementById("feedback");
+
+    if (userAnswer === questions[index].a) {
+      feedback.innerText = "✅ Correct! Great job.";
+      feedback.style.color = "green";
+    } else {
+      feedback.innerText = `❌ Not quite. Correct answer: ${questions[index].a}. ${questions[index].e}`;
+      feedback.style.color = "red";
+    }
+  }
+
+  function nextQuestion() {
+    index = (index + 1) % questions.length;
+    loadQuestion();
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
